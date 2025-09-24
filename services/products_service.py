@@ -17,7 +17,6 @@ def _filter_by_stock(items: List[Product], in_stock: Optional[bool]) -> List[Pro
     if in_stock is None:
         return items
     if in_stock is True:
-        # INTENTIONAL TYPO BUG ONLY HERE: 'stocked' instead of 'stock'
         return [p for p in items if getattr(p, "stocked", 0) > 0]
     else:
         return [p for p in items if getattr(p, "stocked", 0) == 0]
