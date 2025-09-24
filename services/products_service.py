@@ -16,6 +16,6 @@ class ProductsService:
         if in_stock is None:
             return products
         if in_stock is True:
-            return [p for p in products if p["stocked"] > 0]
+            return [p for p in products if p.get("stocked", 0) > 0]
         else:
-            return [p for p in products if p["stocked"] == 0]
+            return [p for p in products if p.get("stocked", 0) == 0]
